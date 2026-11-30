@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Bars from '../components/Bars.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Enquire from '../components/Enquire.astro';
+import { Picture } from 'astro:assets';
+import { current } from '../data/catalog';
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Primark Projects, Raghavendra Colony, Kondapur, Hyderabad 500084');
+const wa = 'https://wa.me/917702237238?text=' + encodeURIComponent('Hi, I would like to know more about Primark homes.');
+---
+<Base title="Contact | Primark Projects" description="Call, WhatsApp or visit Primark Projects in Kondapur, Hyderabad.">
+  <Nav />
+  <main>
+    <section class="intro on-dark">
+      <div class="wrap intro-inner">
+        <p class="label" data-in><Bars />Contact</p>
+        <h1 class="intro-title"><span class="l"><span class="li">Talk to us, </span></span><span class="l"><span class="li"><em>your way.</em></span></span></h1>
+      </div>
+    </section>
+
+    <section class="wrap ct-grid">
+      <a class="ct-card" href="tel:+918951981122" data-fade>
+        <p class="label"><Bars />Call</p><strong>+91 89519 81122</strong><span>Sales and site visits</span>
+      </a>
+      <a class="ct-card" href={wa} target="_blank" rel="noopener" data-fade>
+        <p class="label"><Bars />WhatsApp</p><strong>+91 77022 37238</strong><span>Plans, prices and visit slots</span>
+      </a>
+      <a class="ct-card" href="mailto:sales@primarkprojects.in" data-fade>
+        <p class="label"><Bars />Email</p><strong>sales@primarkprojects.in</strong><span>General: info@primarkprojects.in</span>
+      </a>
+      <a class="ct-card" href={map} target="_blank" rel="noopener" data-fade>
+        <p class="label"><Bars />Office</p><strong>Plot 193C, C Block, Raghavendra Colony,</strong><span>Kondapur, Hyderabad 500084 · Open in Maps</span>
+      </a>
+    </section>
+
+    <section class="wrap ct-map" data-fade>
+      <iframe src="https://www.google.com/maps?q=17.4695856,78.3611707&z=16&output=embed" title="Primark Projects corporate office on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="ct-map-card">
+        <p class="label"><Bars />Corporate office</p>
+        <p>Plot 193C, C Block, Raghavendra Colony,<br />Kondapur, Hyderabad 500084</p>
+        <a class="link" href={map} target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </section>
+
+    <section class="wrap ct-steps">
+      <div class="ct-steps-head">
+        <p class="label" data-fade><Bars />Site visits</p>
+        <h2 data-split>How a visit <em>works.</em></h2>
+      </div>
+      <ol class="ct-step-list">
+        <li data-fade><span>01</span><h3>Pick a community</h3><p>Choose a site and a time that suits you, on a call, on WhatsApp or with the form.</p></li>
+        <li data-fade><span>02</span><h3>We confirm</h3><p>Our team confirms the slot and shares the location pin and plans in advance.</p></li>
+        <li data-fade><span>03</span><h3>Walk the site</h3><p>See the homes, the clubhouse and the progress with someone who knows the project.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap ct-sites">
+      <div class="ct-steps-head">
+        <p class="label" data-fade><Bars />Communities</p>
+        <h2 data-split>Visit a <em>community.</em></h2>
+      </div>
+      <ul class="ct-site-grid">
+        {current.map((p) => (
+          <li data-fade style={`--accent:${p.accent}`}>
+            <a href={`/projects/${p.slug}/`}>
+              <div class="ct-site-img"><Picture src={p.posterWide} formats={['webp']} fallbackFormat="jpg" quality={82} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 92vw" alt="" loading="lazy" /></div>
+              <div class="ct-site-meta"><strong>{p.name}</strong><span>{p.place}</span><em>{p.status}</em></div>
+            </a>
+            <a class="link ct-site-dir" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Primark ${p.name}, ${p.place}, Hyderabad`)}`} target="_blank" rel="noopener">Directions</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap ab-cta center">
+      <h2 data-split>Prefer we <em>call you?</em></h2>
+      <div class="visit-actions" data-fade><button class="btn" type="button" data-enquire data-via="call" data-magnetic>Request a call</button></div>
+    </section>
+  </main>
+  <Footer />
+  <Enquire />
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion();
+  </script>
+</Base>

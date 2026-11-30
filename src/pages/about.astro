@@ -1,0 +1,172 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Bars from '../components/Bars.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Enquire from '../components/Enquire.astro';
+import aerial from '../assets/media/projects/inspira/aerial.webp';
+import footerWide from '../assets/media/home/footer-wide.jpg';
+import { current, delivered, deliveredSqft, homes, totalHomes } from '../data/catalog';
+
+// Primark's own words (About page, primarkprojects.in)
+const principles = [
+  ['Grow organically', 'Word of mouth from families already living in a Primark home.'],
+  ['Build sustainably', 'Over half of most layouts stay open to gardens, daylight and rainwater harvesting.'],
+  ['Ensure quality', 'Multi-stage structural and finishing checks, from excavation to handover.'],
+  ['Deliver on time', 'Planned block by block against published RERA timelines.'],
+];
+const stats = [
+  { n: '17', suffix: '+', label: 'Years in Hyderabad' },
+  { n: String(delivered.length), suffix: '', label: 'Buildings delivered' },
+  { n: String(totalHomes), suffix: '', label: 'Homes in five communities' },
+  { n: '3', suffix: '', label: 'Cities' },
+];
+const timeline = [...delivered].reverse(); // oldest first
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>';
+---
+<Base title="About | Primark Projects" description="Primark Projects: homes in Hyderabad, Tirupati and Vijayawada since 2009.">
+  <Nav />
+  <main>
+    <!-- Opening -->
+    <section class="intro on-dark ab-intro">
+      <div class="wrap intro-inner">
+        <p class="label" data-in><Bars />About Primark</p>
+        <h1 class="intro-title"><span class="l"><span class="li">Earning trust </span></span><span class="l"><span class="li"><em>the right way.</em></span></span></h1>
+        <p class="intro-text" data-in style="--i:1">Guided by consistency and quality, Primark has grown steadily since 2009: twenty buildings delivered across three cities, and five gated communities in Hyderabad today.</p>
+      </div>
+    </section>
+    <div class="ab-band on-dark">
+      <div class="ab-band-img" data-speed="10"><Picture src={aerial} formats={['avif', 'webp']} fallbackFormat="jpg" quality={86} widths={[1000, 1600, 2400]} sizes="100vw" alt="Inspira by Primark, seen from above" loading="eager" /></div>
+    </div>
+
+    <!-- What we believe -->
+    <section class="wrap ab-block">
+      <div class="ab-head">
+        <p class="label" data-fade><Bars />What we believe</p>
+        <h2 data-split>Four things, <em>every time.</em></h2>
+      </div>
+      <ol class="ab-principles">
+        {principles.map(([t, d], i) => (
+          <li data-fade>
+            <span class="ab-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="numbers wrap ab-numbers" aria-label="Primark in numbers">
+      {stats.map((s) => (
+        <div class="stat" data-fade>
+          <p class="num"><span data-count={s.n}>{Number(s.n).toLocaleString('en-IN')}</span>{s.suffix && <sup>{s.suffix}</sup>}</p>
+          <p class="stat-label">{s.label}</p>
+        </div>
+      ))}
+    </section>
+
+    <!-- Vision and mission -->
+    <section class="wrap ab-vm">
+      <div class="ab-vm-card" data-fade>
+        <p class="label"><Bars />Vision</p>
+        <p class="ab-vm-text">To build homes that earn <em>lasting trust</em> through transparent approvals, sound engineering and timely handover.</p>
+      </div>
+      <div class="ab-vm-card is-dark on-dark" data-fade>
+        <p class="label"><Bars />Mission</p>
+        <p class="ab-vm-text">To make buying a home <em>simple and certain:</em> clear paperwork, well-planned communities and homes handed over as promised.</p>
+      </div>
+    </section>
+
+    <!-- Milestones: the row travels sideways as you scroll -->
+    <section class="rail on-dark ab-rail" data-manual>
+      <div class="rail-head wrap">
+        <div>
+          <p class="label" data-fade><Bars />Milestones</p>
+          <h2 data-split>2011 to 2020, <em>building by building.</em></h2>
+        </div>
+        <p class="rail-note" data-fade>{delivered.length} buildings, {deliveredSqft.toLocaleString('en-IN')} sq ft, in Hyderabad, Tirupati and Vijayawada.<br /><small>This covers the 2011–2020 standalone buildings; total developed and ongoing area exceeds 1.8M sq ft.</small></p>
+      </div>
+      <div class="rail-view">
+        <div class="rail-track">
+          {timeline.map((d, i) => (
+            <figure class="card ab-card">
+              <div class="card-media">
+                {d.photo
+                  ? <Picture src={d.photo} formats={['webp']} fallbackFormat="jpg" quality={86} widths={[400, 720]} sizes="(min-width: 900px) 30vw, 78vw" alt={d.name} loading="lazy" />
+                  : <div class="ab-noimg"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 56h48M14 56V22l12-6v40M26 56V10l14 6v40M40 56V26l10 4v26M19 28h2M19 36h2M19 44h2M31 22h3M31 30h3M31 38h3M31 46h3M44 34h2M44 42h2" /></svg><span>{d.year}</span></div>}
+              </div>
+              <figcaption class="card-meta">
+                <span class="idx">{d.year}</span>
+                <h3>{d.name}</h3>
+                <p class="ab-card-meta">{d.place}{d.place !== d.city ? `, ${d.city}` : ''} · {d.sqft.toLocaleString('en-IN')} sq ft</p>
+              </figcaption>
+            </figure>
+          ))}
+          <a class="card ab-card ab-card-now" href="/projects/">
+            <div class="card-media"><div class="ab-noimg is-now"><span>2026</span><em>Five communities today</em></div></div>
+            <div class="card-meta"><span class="idx">Now</span><h3>See today’s projects</h3></div>
+          </a>
+        </div>
+      </div>
+      <div class="rail-foot wrap">
+        <div class="rail-progress" aria-hidden="true"><i></i></div>
+        <div class="films-nav">
+          <button class="gl-btn on-dark-btn" type="button" data-rail-prev aria-label="Earlier buildings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" /></svg></button>
+          <button class="gl-btn gl-btn-next on-dark-btn" type="button" data-rail-next aria-label="Later buildings">Next <Fragment set:html={arrow} /></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership -->
+    <section class="wrap ab-lead no-photo">
+      <div class="ab-lead-copy">
+        <p class="label" data-fade><Bars />The minds behind the company</p>
+        <h2 data-split>Led by the <em>founders.</em></h2>
+        <ul class="ab-people">
+          <li data-fade><strong>Mr. Sambasiva Rao Borra</strong><span>Managing Director</span></li>
+          <li data-fade><strong>Mr. Sai Krishna Borra</strong><span>Director</span></li>
+          <li data-fade><strong>Mr. Vamsi Borra</strong><span>Director</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Today -->
+    <section class="ab-today on-dark">
+      <div class="wrap ab-block">
+        <div class="ab-head">
+          <p class="label" data-fade><Bars />Today</p>
+          <h2 data-split>Five <em>communities.</em></h2>
+          <p class="ab-note" data-fade>{totalHomes.toLocaleString('en-IN')} homes across Miyapur, Bahadurpally, Kompally and Kondapur.</p>
+        </div>
+        <ul class="ab-list">
+          {current.map((p) => (
+            <li data-fade><a href={`/projects/${p.slug}/`}><strong>{p.name}</strong><span>{p.place} · {Number(homes(p)).toLocaleString('en-IN')} homes</span><span class="ab-status">{p.status}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="visit on-dark" id="visit">
+      <div class="visit-media" data-speed="8">
+        <Picture quality={86} src={footerWide} formats={['webp']} widths={[1000, 1600, 2000]} sizes="100vw" alt="" loading="lazy" />
+        <video data-film="/media/films/home-footer" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <div class="visit-shade"></div>
+      <div class="visit-copy wrap center">
+        <p class="label" data-fade><Bars />Visit</p>
+        <h2 class="visit-title" data-split>Come and see <em>for yourself.</em></h2>
+        <div class="visit-actions" data-fade>
+          <button class="btn white" type="button" data-enquire data-magnetic>Book a site visit</button>
+          <a class="btn white line" href="/contact/" data-magnetic>Contact us <Fragment set:html={arrow} /></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <Enquire />
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion();
+  </script>
+</Base>

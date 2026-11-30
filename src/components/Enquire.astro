@@ -1,0 +1,46 @@
+---
+// The enquiry form. In this design concept it only shows a thank-you state: nothing is sent anywhere.
+// In production it would post to Primark's CRM (Sell.Do) with each project's campaign code.
+import Bars from './Bars.astro';
+const options = ['Inspira, Miyapur', 'Northwave, Bahadurpally', 'Econest, Kompally', 'De Stature, Bahadurpally', 'Anu 50 West, Kondapur', 'Marvel of Miyapur 3.0, Miyapur', 'Upcoming launch'];
+---
+<dialog class="enquire" aria-labelledby="enq-title">
+  <button class="enquire-close" type="button" aria-label="Close" data-close>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18" /></svg>
+  </button>
+  <form class="enquire-form" method="dialog" novalidate>
+    <p class="label"><Bars /><span data-enq-label>Enquire</span></p>
+    <h2 id="enq-title" data-enq-title>Plan a <em>visit.</em></h2>
+    <div class="field">
+      <label for="enq-name">Your name</label>
+      <input id="enq-name" name="name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="enq-phone">Mobile number</label>
+      <input id="enq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" required />
+    </div>
+    <div class="field">
+      <label for="enq-project">Community</label>
+      <select id="enq-project" name="project">
+        {options.map((o) => <option>{o}</option>)}
+      </select>
+    </div>
+    <fieldset class="choice">
+      <legend>Reach me on</legend>
+      <label><input type="radio" name="via" value="WhatsApp" checked /><span>WhatsApp</span></label>
+      <label><input type="radio" name="via" value="a call" /><span>Phone call</span></label>
+    </fieldset>
+    <label class="consent"><input type="checkbox" name="consent" required /><span>I agree to be contacted regarding this enquiry</span></label>
+    <button class="btn" type="submit" data-enq-submit>Send</button>
+    <p class="enquire-note">Preview version: details are not sent yet.</p>
+  </form>
+  <div class="enquire-done" hidden>
+    <p class="label"><Bars />Thank you</p>
+    <h2>We'll be in <em>touch.</em></h2>
+    <p class="enquire-done-text"></p>
+    <div class="enquire-done-actions">
+      <a class="btn" href="#" download data-enq-download hidden>Download the brochure</a>
+      <button class="btn line" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>

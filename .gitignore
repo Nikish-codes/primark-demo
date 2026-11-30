@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+# Primark's own photos and films: used privately for the pitch only, never committed or published elsewhere.
+src/assets/media/
+public/media/
+dist-pages/
+public/brochures/

@@ -1,0 +1,13 @@
+---
+import { agency } from '../data/agency';
+---
+<footer class="footer on-dark">
+  <div class="mega" aria-hidden="true">{'Primark'.split('').map((c) => <span class="ch">{c}</span>)}</div>
+  <div class="footer-row wrap">
+    <p class="footer-links"><a href="/">Home</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/preview-notice/">Preview notice</a></p>
+  </div>
+  <div class="footer-legal wrap">
+    <p>Concept &amp; UI Prototype by {agency.name} · Prepared exclusively for Primark Projects Pvt Ltd review. Not an official Primark website. All Primark trademarks, renders, and RERA data belong to Primark Projects Pvt Ltd.</p>
+    <p>Figures, offers, and timelines shown are for concept demonstration from public listings and will be verified against official Primark brochures and Telangana RERA filings prior to launch.</p>
+  </div>
+</footer>

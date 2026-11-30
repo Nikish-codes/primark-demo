@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Bars from '../components/Bars.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Enquire from '../components/Enquire.astro';
+import { agency } from '../data/agency';
+import '../styles/article.css';
+---
+<Base title="Preview notice | Primark concept" description="About this concept preview, prepared for Primark Projects Pvt Ltd review.">
+  <Nav />
+  <main>
+    <section class="intro on-dark">
+      <div class="wrap intro-inner">
+        <p class="label" data-in><Bars />Concept preview</p>
+        <h1 class="intro-title"><span class="l"><span class="li">Preview </span></span><span class="l"><span class="li"><em>notice.</em></span></span></h1>
+        <p class="intro-text" data-in style="--i:1">What this site is, what it does with your details, and what is ready to switch on at launch.</p>
+      </div>
+    </section>
+    <article class="wrap ar-body">
+      <aside class="ar-aside">
+        <p>Built by {agency.name}<br />{agency.links}</p>
+      </aside>
+      <div class="ar-text">
+        <h2>What this is</h2>
+        <p>This website is a design concept built by {agency.name} ({agency.links}) for review by Primark Projects Pvt Ltd. It is not the official Primark website and is not indexed by search engines. Nothing here is an offer to sell any property.</p>
+        <p>Primark trademarks, renders, photographs, plans and RERA data shown here belong to Primark Projects Pvt Ltd and are used only to show how the concept would look with real content. Figures, offers and timelines come from public listings and would be verified against official Primark brochures and Telangana RERA filings before launch.</p>
+
+        <h2>Your details</h2>
+        <p>No personal data is stored, transmitted or shared by the forms in this preview. When you submit a form, the page only shows a thank-you message on your own screen. Preview version: details are not sent yet.</p>
+
+        <h2>Ready to wire at launch</h2>
+        <ul>
+          <li>Enquiry routing to Primark’s CRM and WhatsApp, with each project’s campaign code.</li>
+          <li>Official brochures and price sheets supplied by Primark.</li>
+          <li>Verified RERA disclosures for every project.</li>
+          <li>Primark’s own Privacy Policy and terms of use.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <Footer />
+  <Enquire />
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion();
+  </script>
+</Base>

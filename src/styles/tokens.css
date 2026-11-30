@@ -1,0 +1,42 @@
+/* Primark demo: design tokens.
+   Direction: black, white and Primark's own three blues (taken from the bars in their logo).
+   No borrowed "luxury" colours: the only colour on the page is the brand's. */
+
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  /* Neutrals: cool, not cream */
+  --white: #ffffff;
+  --paper: #f2f3f5;   /* quiet section background */
+  --ink: #0b0d10;     /* text, dark sections */
+  --coal: #15181d;    /* raised surfaces on dark */
+  --slate: #565d68;   /* secondary text on light */
+  --fog: #a3aab4;     /* secondary text on dark */
+  --line: rgba(11, 13, 16, 0.12);
+  --line-dark: rgba(255, 255, 255, 0.16);
+
+  /* Brand: the three bars of the Primark mark */
+  --blue-1: #405d90;
+  --blue-2: #5389c2;
+  --blue-3: #7bbbde;
+
+  /* Type: one sans for everything, one italic serif for a single accented phrase per headline */
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+
+  /* Five roles only, with big jumps between them so the hierarchy is obvious */
+  --t-label: 0.72rem;                                   /* small capitals above a heading */
+  --t-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-h3: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+  --t-h2: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
+  --t-display: clamp(3rem, 1rem + 8.6vw, 9rem);         /* one per page */
+
+  --gutter: clamp(1.1rem, 0.6rem + 2.2vw, 2.75rem);
+  --max: 1480px;
+  --section: clamp(5rem, 3rem + 9vw, 12rem);
+  --radius: clamp(10px, 1vw, 16px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}

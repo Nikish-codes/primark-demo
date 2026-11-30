@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+import '../styles/pages.css';
+import '../styles/projects.css';
+import '../styles/sections.css';
+import { agency } from '../data/agency';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Primark Projects: homes in Hyderabad since 2009.' } = Astro.props;
+const fonts = ['/fonts/hanken-grotesk-normal.woff2', '/fonts/instrument-serif-italic.woff2'];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>{title}</title>
+    {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Decide before first paint whether motion will run, so nothing flashes.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('js-motion');
+        try { if (sessionStorage.getItem('pk-seen')) d.classList.add('no-loader'); } catch (e) {}
+        // Safety net: if the motion script never arrives, show everything anyway.
+        setTimeout(function () { if (!window.__motionReady) d.classList.remove('js-motion'); }, 5000);
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <aside class="pv" aria-label="Concept preview" hidden>
+      <p><strong>Concept Preview for Primark Projects</strong> · Built by {agency.name}<span class="pv-contact"> ({agency.contact})</span></p>
+      <button type="button" aria-label="Dismiss preview notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </aside>
+    <script is:inline>
+      // The bar sits above the header at the top of the page and slides away once you scroll.
+      (function () {
+        var d = document.documentElement, bar = document.querySelector('.pv'), off = false;
+        try { off = sessionStorage.getItem('pk-pv') === '0'; } catch (e) {}
+        if (off) return;
+        bar.hidden = false;
+        d.classList.add('pv-on');
+        var size = function () { d.style.setProperty('--pv-h', bar.offsetHeight + 'px'); };
+        var away = function () { d.classList.toggle('pv-away', scrollY > 8); };
+        size(); away();
+        addEventListener('resize', size);
+        addEventListener('scroll', away, { passive: true });
+        bar.querySelector('button').addEventListener('click', function () {
+          bar.hidden = true;
+          d.classList.remove('pv-on', 'pv-away');
+          try { sessionStorage.setItem('pk-pv', '0'); } catch (e) {}
+        });
+      })();
+    </script>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    <slot />
+  </body>
+</html>

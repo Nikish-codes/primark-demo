@@ -1,0 +1,239 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Bars from '../components/Bars.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Enquire from '../components/Enquire.astro';
+import heroWide from '../assets/media/home/hero-wide.jpg';
+import heroTall from '../assets/media/home/hero-tall.jpg';
+import footerWide from '../assets/media/home/footer-wide.jpg';
+import inspira from '../assets/media/projects/inspira.jpg';
+import northwave from '../assets/media/projects/northwave-gate.jpg';
+import econest from '../assets/media/projects/econest.jpg';
+import destature from '../assets/media/projects/destature.jpg';
+import anu from '../assets/media/projects/anu50west.jpg';
+import r1 from '../assets/media/residents/lQ6ZIUpNGE8.jpg';
+import r2 from '../assets/media/residents/4u0CBZp6O2Q.jpg';
+import r3 from '../assets/media/residents/vdi5f6HDa6Y.jpg';
+import r4 from '../assets/media/residents/h9Am5z6BjE8.jpg';
+import r5 from '../assets/media/residents/Jl81bpL-SQ8.jpg';
+import r6 from '../assets/media/residents/lH7jXicbTBg.jpg';
+import r7 from '../assets/media/residents/PV0J8ez5RBo.jpg';
+import r8 from '../assets/media/residents/SrJjea0Vaus.jpg';
+import r9 from '../assets/media/residents/wYgltyYIaPg.jpg';
+import { current, homes, spec } from '../data/catalog';
+
+// The hero still is the first thing painted: one small file per screen shape.
+const posterWide = await getImage({ src: heroWide, width: 1920, format: 'webp', quality: 88 });
+const posterTall = await getImage({ src: heroTall, width: 1080, format: 'webp', quality: 88 });
+const TALL = '(max-aspect-ratio: 4/5)';
+
+const stats = [
+  { n: '17', suffix: '+', label: 'Years in Hyderabad' },
+  { n: '3000', suffix: '+', label: 'Families at home' },
+  { n: '1.8', suffix: 'M+', label: 'Sq ft delivered' },
+  { n: '2784', suffix: '', label: 'Homes in five communities' },
+];
+const projects: { href?: string; name: string; place: string; homes: string; status: string; img: ImageMetadata }[] = [
+  { href: '/projects/inspira/', name: 'Inspira', place: 'Miyapur', homes: '884 homes', status: 'Ready to move', img: inspira },
+  { href: '/projects/northwave/', name: 'Northwave', place: 'Bahadurpally', homes: '1,026 homes', status: 'Under construction', img: northwave },
+  { href: '/projects/econest/', name: 'Econest', place: 'Kompally', homes: '410 homes', status: 'Ready to move', img: econest },
+  { href: '/projects/destature/', name: 'De Stature', place: 'Bahadurpally', homes: '416 homes', status: 'Ready to move', img: destature },
+  { href: '/projects/anu-50-west/', name: 'Anu 50 West', place: 'Kondapur', homes: '48 homes', status: 'New launch', img: anu },
+];
+const residents = [
+  { id: 'lQ6ZIUpNGE8', img: r1, title: 'A homeowner’s experience', where: 'Primark Projects' },
+  { id: 'vdi5f6HDa6Y', img: r3, title: 'Set on a villa, chose an apartment', where: 'Inspira' },
+  { id: '4u0CBZp6O2Q', img: r2, title: 'Happy homeowners', where: 'Northwave' },
+  { id: 'PV0J8ez5RBo', img: r7, title: 'A happy customer from Bombay', where: 'Econest' },
+  { id: 'Jl81bpL-SQ8', img: r5, title: 'The moment we came here', where: 'De Stature' },
+  { id: 'h9Am5z6BjE8', img: r4, title: 'We made the right choice', where: 'Inspira' },
+  { id: 'lH7jXicbTBg', img: r6, title: 'What our residents say', where: 'Northwave' },
+  { id: 'SrJjea0Vaus', img: r8, title: 'Why we chose Econest', where: 'Econest' },
+  { id: 'wYgltyYIaPg', img: r9, title: 'A resident’s interview', where: 'De Stature' },
+];
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>';
+const places = ['Miyapur', 'Bahadurpally', 'Kompally', 'Kondapur'];
+---
+<Base title="Primark Projects | Homes in Hyderabad">
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={posterTall.src} media={TALL} fetchpriority="high" />
+    <link rel="preload" as="image" href={posterWide.src} media={`not all and ${TALL}`} fetchpriority="high" />
+  </Fragment>
+
+  <div class="loader" aria-hidden="true"><Bars /></div>
+
+  <Nav />
+
+  <main>
+    <!-- 1. Hero: the film stays put while the page rises over it -->
+    <div class="hero-stage">
+      <section class="hero on-dark" aria-label="Primark Projects">
+        <div class="hero-frame">
+          <div class="hero-media">
+            <picture>
+              <source media={TALL} srcset={posterTall.src} width="1080" height="1920" />
+              <img src={posterWide.src} width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
+            </picture>
+            <video data-film="/media/films/home-hero" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+          </div>
+        </div>
+        <div class="hero-shade"></div>
+        <div class="hero-dim"></div>
+        <div class="hero-copy">
+          <div class="hero-center">
+            <p class="label" data-in><Bars />Hyderabad · Since 2009</p>
+            <h1>
+              <span class="l"><span class="li">Homes, built</span></span>
+              <span class="l"><span class="li">to be <em>lived in.</em></span></span>
+            </h1>
+            <div data-in style="--i:1"><a class="btn white" href="#communities" data-magnetic>Explore communities</a></div>
+          </div>
+          <div class="hero-cue" data-in style="--i:2" aria-hidden="true"><span>Scroll</span><i></i></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="sheet">
+      <!-- 2. Statement -->
+      <section class="statement-block wrap center" id="story">
+        <p class="label" data-fade><Bars />Our way</p>
+        <p class="statement" data-lightup>Since 2009 we have built one way: as if we were <em>moving in ourselves.</em> Three thousand families later, that has not changed.</p>
+      </section>
+
+      <!-- 3. Numbers -->
+      <section class="numbers wrap" aria-label="Primark in numbers">
+        {stats.map((s) => (
+          <div class="stat" data-fade>
+            <p class="num"><span data-count={s.n}>{Number(s.n).toLocaleString('en-IN')}</span>{s.suffix && <sup>{s.suffix}</sup>}</p>
+            <p class="stat-label">{s.label}</p>
+          </div>
+        ))}
+      </section>
+    </div>
+
+    <!-- 4. Communities: a row that travels sideways -->
+    <section class="rail on-dark" id="communities">
+      <div class="rail-head wrap">
+        <div>
+          <p class="label" data-fade><Bars />Communities</p>
+          <h2 data-split>Five addresses, <em>one standard.</em></h2>
+        </div>
+        <p class="rail-note" data-fade>2,784 homes across Miyapur, Bahadurpally, Kompally and Kondapur.</p>
+      </div>
+      <div class="rail-view">
+        <div class="rail-track">
+          {projects.map((p, i) => (
+            <article class="card">
+              {p.href && <a class="card-hit" href={p.href} aria-label={`${p.name}, ${p.place}`}></a>}
+              <div class="card-media">
+                <Picture quality={86} src={p.img} formats={['avif', 'webp']} widths={[600, 1000, 1500, 2000]} sizes="(min-width: 900px) 34vw, 80vw" alt={`${p.name}, ${p.place}`} loading="lazy" />
+                <span class="tag">{p.status}</span>
+              </div>
+              <div class="card-meta">
+                <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.name}</h3>
+                <p>{p.place}<br />{p.homes}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="rail-progress wrap" aria-hidden="true"><i></i></div>
+    </section>
+
+    <div class="marquee on-dark" data-marquee aria-hidden="true">
+      <div class="marquee-inner">
+        {[0, 1].map(() => places.map((p) => <span>{p}<Bars /></span>))}
+      </div>
+    </div>
+
+    <!-- 5. Every community: pick one, its picture and facts change -->
+    <section class="hs" data-tabs>
+      <div class="wrap hs-inner">
+        <div class="hs-side">
+          <p class="label" data-fade><Bars />Find your home</p>
+          <h2 data-split>Five communities, <em>one standard.</em></h2>
+          <div class="hs-list" role="tablist" aria-label="Communities">
+            {current.map((p, i) => (
+              <button class="hs-tab" type="button" role="tab" id={`hs-tab-${i}`} aria-controls={`hs-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} style={`--accent:${p.accent}`}>
+                <span class="hs-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span class="hs-name">{p.name}</span>
+                <span class="hs-meta">{p.place}<i></i>{p.status}</span>
+              </button>
+            ))}
+          </div>
+          <p data-fade><a class="link" href="/projects/">See every project <Fragment set:html={arrow} /></a></p>
+        </div>
+        <div class="hs-stage">
+          {current.map((p, i) => (
+            <a class:list={['hs-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`hs-panel-${i}`} aria-labelledby={`hs-tab-${i}`} href={`/projects/${p.slug}/`} style={`--accent:${p.accent}`}>
+              <div class="hs-img"><Picture src={p.posterWide} formats={['avif', 'webp']} fallbackFormat="jpg" quality={84} widths={[700, 1100, 1600, 2200]} sizes="(min-width: 1000px) 58vw, 100vw" alt={`${p.name}, ${p.place}`} loading={i === 0 ? 'eager' : 'lazy'} /></div>
+              <div class="hs-info">
+                <span class="hs-status"><i></i>{p.status}</span>
+                <dl class="hs-facts">
+                  <div><dt>Homes</dt><dd>{Number(homes(p)).toLocaleString('en-IN')}</dd></div>
+                  {spec(p, 'Layouts') && <div><dt>Layouts</dt><dd>{spec(p, 'Layouts')}</dd></div>}
+                  {spec(p, 'Sizes') && <div><dt>Sizes</dt><dd>{spec(p, 'Sizes')}</dd></div>}
+                </dl>
+                {p.offer && <p class="hs-offer">{p.offer} <small class="tc">T&amp;C apply</small></p>}
+                <span class="hs-go">Explore {p.name} <Fragment set:html={arrow} /></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Residents -->
+    <section class="residents" id="residents">
+      <div class="wrap">
+        <div class="residents-head">
+          <div>
+            <p class="label" data-fade><Bars />Residents</p>
+            <h2 data-split>In their <em>own words.</em></h2>
+          </div>
+          <div class="films-nav" data-fade>
+            <button class="gl-btn" type="button" data-films-prev aria-label="Previous films"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" /></svg></button>
+            <button class="gl-btn gl-btn-next" type="button" data-films-next aria-label="More films">Next <Fragment set:html={arrow} /></button>
+          </div>
+        </div>
+        <div class="films" data-films>
+          {residents.map((r) => (
+            <button class="film" type="button" data-yt={r.id} data-fade aria-label={`Play film: ${r.title}`}>
+              <Picture quality={86} src={r.img} formats={['avif', 'webp']} widths={[406, 540]} sizes="(min-width: 800px) 26vw, 72vw" alt="" loading="lazy" />
+              <span class="film-cap"><span><strong>{r.title}</strong><small>{r.where}</small></span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Visit -->
+    <section class="visit on-dark" id="visit">
+      <div class="visit-media" data-speed="8">
+        <Picture quality={86} src={footerWide} formats={['webp']} widths={[1000, 1600, 2000]} sizes="100vw" alt="" loading="lazy" />
+        <video data-film="/media/films/home-footer" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <div class="visit-shade"></div>
+      <div class="visit-copy wrap center">
+        <p class="label" data-fade><Bars />Visit</p>
+        <h2 class="visit-title" data-split>Come and see <em>for yourself.</em></h2>
+        <div class="visit-actions" data-fade>
+          <button class="btn white" type="button" data-enquire data-magnetic>Book a site visit</button>
+          <a class="btn white line" href={`https://wa.me/917702237238?text=${encodeURIComponent('Hi, I would like to know more about Primark homes.')}`} target="_blank" rel="noopener" data-magnetic>WhatsApp us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <Enquire />
+
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion();
+  </script>
+</Base>

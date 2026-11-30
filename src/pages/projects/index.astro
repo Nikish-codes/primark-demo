@@ -1,0 +1,131 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Bars from '../../components/Bars.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Enquire from '../../components/Enquire.astro';
+import { current, groupOf, delivered, deliveredSqft, totalHomes, homes, spec, ongoing, ready } from '../../data/catalog';
+
+const filters = [
+  { key: 'all', label: 'All', n: current.length + delivered.length + 1 },
+  { key: 'ongoing', label: 'Ongoing', n: ongoing.length },
+  { key: 'ready', label: 'Ready to move', n: ready.length },
+  { key: 'completed', label: 'Completed', n: delivered.length },
+  { key: 'upcoming', label: 'Upcoming', n: 1 },
+];
+const cities = ['Hyderabad', 'Tirupati', 'Vijayawada'] as const;
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>';
+const fmt = (n: number) => n.toLocaleString('en-IN');
+---
+<Base title="Projects | Primark Projects" description="Every Primark project: ongoing, ready to move, completed and upcoming.">
+  <Nav />
+  <main class="px">
+    <section class="intro on-dark px-intro">
+      <div class="wrap intro-inner">
+        <p class="label" data-in><Bars />Projects</p>
+        <h1 class="intro-title"><span class="l"><span class="li">Twenty-five addresses, </span></span><span class="l"><span class="li"><em>one standard.</em></span></span></h1>
+        <dl class="px-sum">
+          <div data-in style="--i:1"><dt>Communities today</dt><dd>{current.length}</dd></div>
+          <div data-in style="--i:2"><dt>Homes in them</dt><dd>{fmt(totalHomes)}</dd></div>
+          <div data-in style="--i:3"><dt>Buildings delivered</dt><dd>{delivered.length}</dd></div>
+          <div data-in style="--i:4"><dt>Cities</dt><dd>{cities.length}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="px-bar">
+      <div class="wrap px-bar-inner" role="tablist" aria-label="Filter projects">
+        {filters.map((f, i) => (
+          <button class="px-filter" type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={f.key}>
+            {f.label}{f.key !== 'upcoming' && <span>{f.n}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Current communities -->
+    <section class="wrap px-section" data-group-section="ongoing ready" id="ongoing">
+      <div class="px-head">
+        <p class="label" data-fade><Bars />Communities</p>
+        <h2 data-split>Homes you can <em>visit today.</em></h2>
+      </div>
+      <div class="px-grid is-staggered" id="ready">
+        {current.map((p, i) => {
+          const g = groupOf(p);
+          return (
+            <a class:list={["px-card", { "is-right": i % 2 === 1 }]} href={`/projects/${p.slug}/`} data-group={g} style={`--accent:${p.accent}`} data-fade>
+              <div class="px-media">
+                <Picture src={p.posterWide} formats={['avif', 'webp']} fallbackFormat="jpg" quality={84} widths={[700, 1100, 1600, 2200]} sizes="(min-width: 900px) 50vw, 100vw" alt={`${p.name}, ${p.place}`} loading={i < 2 ? 'eager' : 'lazy'} />
+              </div>
+              <div class="px-shade"></div>
+              <span class="px-status"><i></i>{p.status}</span>
+              <span class="px-go" aria-hidden="true"><Fragment set:html={arrow} /></span>
+              <div class="px-copy">
+                <p class="px-place">{p.place}, Hyderabad</p>
+                <h3>{p.name}</h3>
+                <dl class="px-facts">
+                  <div><dt>Homes</dt><dd>{fmt(Number(homes(p)))}</dd></div>
+                  {spec(p, 'Layouts') && <div><dt>Layouts</dt><dd>{spec(p, 'Layouts')}</dd></div>}
+                  {spec(p, 'Sizes') && <div class="px-hide-sm"><dt>Sizes</dt><dd>{spec(p, 'Sizes')}</dd></div>}
+                </dl>
+                {p.offer && <p class="px-offer">{p.offer} <small class="tc">T&amp;C apply</small></p>}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Completed -->
+    <section class="px-done on-dark" data-group-section="completed" id="completed">
+      <div class="wrap">
+        <div class="px-done-head">
+          <div>
+            <p class="label" data-fade><Bars />Completed</p>
+            <h2 data-split>Delivered, <em>2011 to 2020.</em></h2>
+          </div>
+          <dl class="px-done-sum" data-fade>
+            <div><dt>Buildings</dt><dd>{delivered.length}</dd></div>
+            <div><dt>Sq ft built</dt><dd>{fmt(deliveredSqft)}</dd></div>
+            <div><dt>Cities</dt><dd>{cities.length}</dd></div>
+          </dl>
+        </div>
+        <div class="px-cities" role="group" aria-label="Filter by city">
+          <button type="button" class="px-city" aria-pressed="true" data-city="all">All cities</button>
+          {cities.map((c) => <button type="button" class="px-city" aria-pressed="false" data-city={c}>{c}<span>{delivered.filter((d) => d.city === c).length}</span></button>)}
+        </div>
+        <ol class="px-list">
+          {delivered.map((d) => (
+            <li data-city={d.city} data-fade>
+              <span class="px-year">{d.year}</span>
+              <strong>{d.name}</strong>
+              <span class="px-where">{d.place === d.city ? d.place : `${d.place}, ${d.city}`}</span>
+              <span class="px-area">{fmt(d.sqft)} sq ft</span>
+            </li>
+          ))}
+        </ol>
+        <p class="px-src" data-fade>Completion dates and built-up areas as listed by Primark.</p>
+      </div>
+    </section>
+
+    <!-- Upcoming -->
+    <section class="wrap px-next center" data-group-section="upcoming" id="upcoming">
+      <p class="label" data-fade><Bars />Upcoming</p>
+      <h2 class="px-next-title" data-split>Marvel of Miyapur <em>3.0.</em></h2>
+      <p class="px-next-text" data-fade>Pre-launch: an exclusive 3 BHK community opposite D-Mart, Miyapur, where every home is a corner home. Registered buyers hear first.</p>
+      <div class="visit-actions" data-fade>
+        <a class="btn" href="/projects/marvel-of-miyapur-3/" data-magnetic>See the teaser</a>
+        <button class="btn line" type="button" data-enquire data-project="Marvel of Miyapur 3.0" data-magnetic>Register interest</button>
+      </div>
+    </section>
+  </main>
+  <div class="px-cursor" aria-hidden="true">View</div>
+  <Footer />
+  <Enquire />
+  <script>
+    import { initMotion } from '../../scripts/motion';
+    initMotion();
+  </script>
+</Base>

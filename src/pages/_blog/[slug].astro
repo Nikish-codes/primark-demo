@@ -1,0 +1,61 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Bars from '../../components/Bars.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Enquire from '../../components/Enquire.astro';
+import '../../styles/article.css';
+import { posts, fmtDate, type Post } from '../../data/blog';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Post };
+const more = posts.filter((o) => o.slug !== p.slug).slice(0, 3);
+const back = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" /></svg>';
+---
+<Base title={`${p.title} | Primark Projects`} description={p.excerpt}>
+  <Nav />
+  <main>
+    <section class="intro on-dark bl-intro">
+      <div class="wrap intro-inner">
+        <p class="label" data-in><Bars /><a href="/blog/">Journal</a></p>
+        <h1 class="bl-title" data-in>{p.title}</h1>
+        <p class="bl-meta on-dark" data-in style="--i:1">{fmtDate(p.date)} · {p.minutes} min read</p>
+      </div>
+    </section>
+    <div class="wrap bl-hero" data-fade>
+      <Picture src={p.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={86} widths={[800, 1300, 1800]} sizes="(min-width: 1300px) 1240px, 94vw" alt="" loading="eager" />
+    </div>
+    <article class="wrap ar-body">
+      <aside class="ar-aside">
+        <a class="link" href="/blog/"><Fragment set:html={back} /> All articles</a>
+      </aside>
+      <div class="ar-text" set:html={p.html} />
+    </article>
+
+    <section class="wrap bl-end">
+      <div class="bl-cta" data-fade>
+        <p>Thinking about a home in Hyderabad?</p>
+        <button class="btn white" type="button" data-enquire data-magnetic>Book a site visit</button>
+      </div>
+      <p class="label" data-fade><Bars />More from the journal</p>
+      <div class="bl-grid">
+        {more.map((o) => (
+          <a class="bl-card" href={`/blog/${o.slug}/`} data-fade>
+            <div class="bl-card-img"><Picture src={o.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={82} widths={[500, 800]} sizes="(min-width: 1000px) 31vw, 100vw" alt="" loading="lazy" /></div>
+            <p class="bl-meta">{fmtDate(o.date)} · {o.minutes} min read</p>
+            <h3>{o.title}</h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <Enquire />
+  <script>
+    import { initMotion } from '../../scripts/motion';
+    initMotion();
+  </script>
+</Base>

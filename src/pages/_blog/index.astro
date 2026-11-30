@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Bars from '../../components/Bars.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Enquire from '../../components/Enquire.astro';
+import '../../styles/article.css';
+import { posts, fmtDate } from '../../data/blog';
+const [lead, ...rest] = posts;
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>';
+---
+<Base title="Journal | Primark Projects" description="Notes from Primark Projects on buying a home in Hyderabad: neighbourhoods, gated communities and what to look for.">
+  <Nav />
+  <main>
+    <section class="intro on-dark">
+      <div class="wrap intro-inner">
+        <p class="label" data-in><Bars />Journal</p>
+        <h1 class="intro-title"><span class="l"><span class="li">Notes on</span></span><span class="l"><span class="li"><em>finding home.</em></span></span></h1>
+        <p class="intro-text" data-in style="--i:1">Neighbourhoods, gated communities and what to look for when you buy in Hyderabad. {posts.length} articles.</p>
+      </div>
+    </section>
+
+    <section class="wrap bl-lead">
+      <a class="bl-lead-card" href={`/blog/${lead.slug}/`} data-fade>
+        <div class="bl-lead-img"><Picture src={lead.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={84} widths={[700, 1100, 1500]} sizes="(min-width: 1000px) 58vw, 100vw" alt="" loading="eager" /></div>
+        <div class="bl-lead-copy">
+          <p class="bl-meta"><span>Latest</span>{fmtDate(lead.date)} · {lead.minutes} min read</p>
+          <h2>{lead.title}</h2>
+          <p class="bl-excerpt">{lead.excerpt}</p>
+          <span class="bl-more">Read the article <Fragment set:html={arrow} /></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="wrap bl-grid-wrap">
+      <div class="bl-grid">
+        {rest.map((p) => (
+          <a class="bl-card" href={`/blog/${p.slug}/`} data-fade>
+            <div class="bl-card-img"><Picture src={p.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={82} widths={[500, 800]} sizes="(min-width: 1000px) 31vw, (min-width: 700px) 46vw, 100vw" alt="" loading="lazy" /></div>
+            <p class="bl-meta">{fmtDate(p.date)} · {p.minutes} min read</p>
+            <h3>{p.title}</h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <Enquire />
+  <script>
+    import { initMotion } from '../../scripts/motion';
+    initMotion();
+  </script>
+</Base>

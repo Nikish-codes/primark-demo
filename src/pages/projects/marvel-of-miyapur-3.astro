@@ -1,0 +1,209 @@
+---
+// Pre-launch teaser for Marvel of Miyapur 3.0.
+// Every fact here is from the pre-launch brochure (assets-raw/primark/marvel). Land area, home count,
+// floors, prices and RERA are not stated there, so they are left out until Primark confirms them.
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Bars from '../../components/Bars.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Enquire from '../../components/Enquire.astro';
+import gardenTower from '../../assets/media/projects/marvel/garden-tower.jpg';
+import balcony from '../../assets/media/projects/marvel/balcony-skyline.jpg';
+import terrace from '../../assets/media/projects/marvel/terrace-sunset.jpg';
+import couple from '../../assets/media/projects/marvel/couple-terrace.jpg';
+import living from '../../assets/media/projects/marvel/living-sunset.jpg';
+import kids from '../../assets/media/projects/marvel/kids.jpg';
+import pool from '../../assets/media/projects/marvel/pool.jpg';
+import siteplan from '../../assets/media/projects/marvel/siteplan.png';
+import playground from '../../assets/media/projects/marvel/playground.jpg';
+import climbing from '../../assets/media/projects/marvel/climbing.jpg';
+import hall from '../../assets/media/projects/marvel/hall.jpg';
+import billiards from '../../assets/media/projects/marvel/billiards.jpg';
+import planAJ from '../../assets/media/projects/marvel/plan-a-j.png';
+import planBI from '../../assets/media/projects/marvel/plan-b-i.png';
+import planCD from '../../assets/media/projects/marvel/plan-c-d.png';
+import planEF from '../../assets/media/projects/marvel/plan-e-f.png';
+import planGH from '../../assets/media/projects/marvel/plan-g-h.png';
+
+const name = 'Marvel of Miyapur 3.0';
+const enquireAs = 'Marvel of Miyapur 3.0';
+const wa = 'https://wa.me/917702237238?text=' + encodeURIComponent(`Hi, I would like priority access to ${name} in Miyapur.`);
+const views = [
+  { size: '1,855', title: 'Garden View', line: 'Every window deserves a greener side.' },
+  { size: '2,065', title: 'Open View', line: 'A wider outlook changes everyday living.' },
+  { size: '2,275', title: 'Premium View', line: 'Better living comes with balanced views.' },
+  { size: '2,550', title: 'Signature Sky View', line: 'The skyline becomes part of everyday living.' },
+];
+const plans = [
+  { title: 'Blocks A & J', sizes: '2,550 and 2,065 sq ft', img: planAJ },
+  { title: 'Blocks B & I', sizes: '1,855 and 2,065 sq ft', img: planBI },
+  { title: 'Blocks C & D', sizes: '1,855 and 2,275 sq ft', img: planCD },
+  { title: 'Blocks E & F', sizes: '2,550 and 2,065 sq ft', img: planEF },
+  { title: 'Blocks G & H', sizes: '2,275 and 1,855 sq ft', img: planGH },
+];
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>';
+const places = ['Miyapur X Roads', 'Allwyn X Roads', 'JNTU', 'Kondapur', 'HITEC City', 'Mindspace', 'Gachibowli', 'Outer Ring Road', 'Financial District'];
+---
+<Base title={`${name} | Primark Projects`} description="Pre-launch: an exclusive 3 BHK community opposite D-Mart, Miyapur, where every home is a corner home.">
+  <Nav />
+  <main class="mm" style="--accent:var(--blue-3)">
+    <!-- Hero -->
+    <section class="mm-hero on-dark">
+      <div class="mm-glow" aria-hidden="true"></div>
+      <div class="mm-hero-img" aria-hidden="true"><Picture src={gardenTower} formats={['webp']} fallbackFormat="jpg" quality={90} widths={[480, 902]} sizes="(min-width: 900px) 24vw, 1px" alt="" loading="eager" /></div>
+      <div class="wrap mm-inner">
+        <p class="label" data-in><Bars />Pre-launch · Miyapur</p>
+        <h1 class="mm-title"><span class="l"><span class="li">Marvel of Miyapur </span></span><span class="l"><span class="li"><em>3.0</em></span></span></h1>
+        <p class="mm-text" data-in style="--i:1">An exclusive 3 BHK community opposite D-Mart, Miyapur. <strong>Every home, a corner home.</strong></p>
+        <dl class="mm-facts" data-in style="--i:2">
+          <div><dt>Homes</dt><dd>3 BHK only</dd></div>
+          <div><dt>Sizes</dt><dd>1,855 – 2,550 sq ft</dd></div>
+          <div><dt>Blocks</dt><dd>10, A to J</dd></div>
+          <div><dt>Address</dt><dd>Opp. D-Mart, Miyapur</dd></div>
+        </dl>
+        <div class="mm-actions" data-in style="--i:3">
+          <button class="btn white" type="button" data-enquire data-project={enquireAs} data-magnetic>Get priority access</button>
+          <a class="btn white line" href={wa} target="_blank" rel="noopener" data-magnetic>WhatsApp us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corner homes -->
+    <section class="wrap mm-corner">
+      <div class="mm-corner-copy">
+        <p class="label" data-fade><Bars />The idea</p>
+        <h2 data-split>Every home, <em>a corner home.</em></h2>
+        <p class="mm-lead" data-fade>Space feels different when walls don’t close you in. Every home here sits on a corner, so light and air come from more than one side.</p>
+        <ul class="mm-points">
+          <li data-fade><strong>Cross ventilation</strong><span>Windows on more than one side of every home.</span></li>
+          <li data-fade><strong>Nature + city</strong><span>The city on one side, nature on the other.</span></li>
+          <li data-fade><strong>Corner privacy</strong><span>For people who don’t want a home that feels boxed in.</span></li>
+        </ul>
+      </div>
+      <div class="mm-corner-img" data-fade><Picture src={living} formats={['webp']} fallbackFormat="jpg" quality={90} widths={[480, 902]} sizes="(min-width: 900px) 415px, 92vw" alt="A corner living room with windows on two sides at sunset (artist’s impression)" loading="lazy" /></div>
+    </section>
+
+    <!-- Four views -->
+    <section class="mm-views on-dark">
+      <div class="wrap">
+        <div class="mm-head">
+          <p class="label" data-fade><Bars />Four ways to live</p>
+          <h2 data-split>Choose your <em>view.</em></h2>
+        </div>
+        <ol class="mm-view-list">
+          {views.map((v, i) => (
+            <li data-fade>
+              <span class="mm-view-n">0{i + 1}</span>
+              <h3>{v.title} <small>Homes</small></h3>
+              <p>{v.line}</p>
+              <p class="mm-view-size"><strong>{v.size}</strong> sq ft</p>
+            </li>
+          ))}
+        </ol>
+        <div class="mm-mosaic" aria-hidden="true">
+          {[balcony, terrace, couple].map((img) => <div data-fade><Picture src={img} formats={['webp']} fallbackFormat="jpg" quality={90} widths={[480, 902]} sizes="(min-width: 900px) 30vw, 33vw" alt="" loading="lazy" /></div>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Site plan -->
+    <section class="wrap mm-plan">
+      <div class="mm-plan-copy">
+        <p class="label" data-fade><Bars />Site plan</p>
+        <h2 data-split>Ten blocks around <em>a green spine.</em></h2>
+        <p class="mm-lead" data-fade>Blocks A to J sit in pairs along a central line of gardens and courts, with a club building at the north end. The site faces an 80 ft road on one side and a 150 ft road on the other.</p>
+        <p class="fine" data-fade>From the pre-launch brochure. Final plans are subject to approvals.</p>
+      </div>
+      <a class="mm-plan-img" href={siteplan.src} target="_blank" rel="noopener" data-fade aria-label="Open the site plan full size">
+        <Picture src={siteplan} formats={['webp']} quality={92} widths={[608]} sizes="(min-width: 900px) 40vw, 92vw" alt="Site plan of Marvel of Miyapur 3.0 with ten blocks and a club building" loading="lazy" />
+      </a>
+    </section>
+
+    <!-- Floor plans -->
+    <section class="fp mm-fp" data-tabs id="floor-plans">
+      <div class="wrap">
+        <div class="fp-head">
+          <div>
+            <p class="label" data-fade><Bars />Floor plans</p>
+            <h2 data-split>Four homes a floor, <em>one on each corner.</em></h2>
+          </div>
+          <p class="mm-lead" data-fade>Every typical floor has four homes, numbered 1 to 4, each on its own corner of the block. Pick a block pair to see its plan.</p>
+        </div>
+        <div class="fp-tabs" role="tablist" aria-label="Floor plans">
+          {plans.map((pl, i) => <button class="fp-tab" type="button" role="tab" id={`fp-tab-${i}`} aria-controls={`fp-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{pl.title}</button>)}
+        </div>
+        <div class="fp-stage">
+          {plans.map((pl, i) => (
+            <figure class:list={['fp-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`fp-panel-${i}`} aria-labelledby={`fp-tab-${i}`}>
+              <a class="fp-img" href={pl.img.src} target="_blank" rel="noopener" aria-label={`Open the ${pl.title} plan full size`}>
+                <Picture src={pl.img} formats={['webp']} quality={88} widths={[900, 1500, 2282]} sizes="(min-width: 1300px) 900px, 92vw" alt={`Marvel of Miyapur 3.0 typical floor plan: ${pl.title}`} loading="lazy" />
+                <span class="fp-zoom">Open full size <Fragment set:html={arrow} /></span>
+              </a>
+              <figcaption><strong>{pl.title}</strong><span>Typical floor · {pl.sizes}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="fp-cta" data-fade>
+          <div>
+            <p class="fp-cta-title">Plans, prices and the pick of the floors</p>
+            <p class="fp-cta-text">Register for pre-launch access and our team will share the details first.</p>
+          </div>
+          <div class="fp-cta-actions">
+            <button class="btn" type="button" data-enquire data-project={enquireAs} data-magnetic>Get priority access</button>
+            <button class="btn line" type="button" data-enquire data-via="call" data-project={enquireAs}>Request a call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Life -->
+    <section class="wrap mm-life">
+      <figure class="mm-life-card" data-fade>
+        <div class="mm-life-img"><Picture src={kids} formats={['webp']} fallbackFormat="jpg" quality={90} widths={[480, 902]} sizes="(min-width: 800px) 40vw, 92vw" alt="Children playing on a lawn at sunset (artist’s impression)" loading="lazy" /></div>
+        <figcaption><strong>Childhood, outdoors.</strong><span>Where every day turns into play, friendships come without effort, and growing up feels light.</span></figcaption>
+      </figure>
+      <figure class="mm-life-card" data-fade>
+        <div class="mm-life-img"><Picture src={pool} formats={['webp']} fallbackFormat="jpg" quality={90} widths={[480, 902]} sizes="(min-width: 800px) 40vw, 92vw" alt="A pool and clubhouse at dusk (artist’s impression)" loading="lazy" /></div>
+        <figcaption><strong>Modern amenities, elevated specifications.</strong><span>Move when you want, pause when you need, and unwind in spaces made for both.</span></figcaption>
+      </figure>
+      <ul class="mm-strip">
+        {[[playground, 'Play area'], [climbing, 'Climbing wall'], [hall, 'Banquet hall'], [billiards, 'Games room']].map(([img, t]) => (
+          <li data-fade><div class="mm-life-img"><Picture src={img} formats={['webp']} fallbackFormat="jpg" quality={88} widths={[480, 902]} sizes="(min-width: 800px) 24vw, 46vw" alt={`${t} (artist’s impression)`} loading="lazy" /></div><span>{t}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Location -->
+    <section class="mm-loc on-dark">
+      <div class="wrap mm-loc-inner">
+        <div class="mm-head">
+          <p class="label" data-fade><Bars />Location</p>
+          <h2 data-split>Opposite D-Mart, <em>Miyapur.</em></h2>
+          <p class="mm-lead" data-fade>On the same stretch where Primark delivered Inspira, with the city’s work hubs along one line.</p>
+        </div>
+        <ol class="mm-route">
+          {places.map((p, i) => <li data-fade style={`--i:${i}`}><span>{p}</span></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Register -->
+    <section class="wrap mm-next center">
+      <p class="label" data-fade><Bars />Pre-launch</p>
+      <h2 data-split>Be first in line for <em>the launch.</em></h2>
+      <p class="mm-lead" data-fade>Registered buyers hear first: plans, prices and the pick of the views.</p>
+      <div class="visit-actions" data-fade>
+        <button class="btn" type="button" data-enquire data-project={enquireAs} data-magnetic>Get priority access</button>
+        <a class="btn line" href="/projects/inspira/" data-magnetic>See Inspira, Miyapur</a>
+      </div>
+      <p class="fine mm-legal" data-fade>Images are artist’s impressions from the pre-launch brochure. Sizes, layouts and amenities are indicative and subject to approvals and RERA registration.</p>
+    </section>
+  </main>
+  <Footer />
+  <Enquire />
+  <script>
+    import { initMotion } from '../../scripts/motion';
+    initMotion();
+  </script>
+</Base>

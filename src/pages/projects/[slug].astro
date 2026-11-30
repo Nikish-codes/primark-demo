@@ -1,0 +1,332 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Bars from '../../components/Bars.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Enquire from '../../components/Enquire.astro';
+import { allProjects as projects, type Project } from '../../data/all';
+import { details } from '../../data/details';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const d = details[p.slug];
+const posterWide = await getImage({ src: p.posterWide, width: 1920, format: 'webp', quality: 86 });
+const posterTall = await getImage({ src: p.posterTall, width: 1080, format: 'webp', quality: 86 });
+const visitStill = await getImage({ src: p.posterWide, width: 1920, format: 'webp', quality: 80 });
+const TALL = '(max-aspect-ratio: 4/5)';
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>';
+const back = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" /></svg>';
+const others = projects.filter((o) => o.slug !== p.slug);
+const enquireAs = `${p.name}, ${p.place}`;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(d.map)}&z=15&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.map)}`;
+const pad = (n: number) => String(n).padStart(2, '0');
+const thumbs = await Promise.all(d.gallery.map((g) => getImage({ src: g.img, width: 240, height: 160, fit: 'cover', format: 'webp', quality: 70 })));
+const planFull = await Promise.all(d.plans.map((pl) => getImage({ src: pl.img, format: 'jpg', quality: 90 })));
+const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
+---
+<Base title={`${p.name}, ${p.place} | Primark Projects`} description={`${p.name} by Primark Projects, ${p.place}, Hyderabad. ${p.status}.`}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={posterTall.src} media={TALL} fetchpriority="high" />
+    <link rel="preload" as="image" href={posterWide.src} media={`not all and ${TALL}`} fetchpriority="high" />
+  </Fragment>
+
+  <div class="loader" aria-hidden="true"><Bars /></div>
+  <Nav />
+
+  <main style={`--accent:${p.accent}`}>
+    <!-- Hero: a window onto the film that opens to the full screen as you scroll (the film is never stretched) -->
+    <div class="ph-stage">
+      <section class="ph on-dark" aria-label={p.name}>
+        <div class="ph-top">
+          <p class="label" data-in><Bars />{p.status}</p>
+          <p class="ph-place" data-in>{p.place}, Hyderabad</p>
+        </div>
+        <h1 class="ph-name"><span class="sr-only">{p.name}</span>{[...p.name].map((c, i) => <span class:list={['ch', { 'ch-gap': c === ' ' }]} style={`--c:${i}`} aria-hidden="true">{c === ' ' ? '' : c}</span>)}</h1>
+        <div class="ph-frame" aria-hidden="true"></div>
+        <div class="ph-foot">
+          <dl class="ph-facts">
+            {p.stats.map((s, i) => <div data-in style={`--i:${i}`}><dt>{s.label}</dt><dd>{Number(s.n).toLocaleString('en-IN')}{s.suffix}</dd></div>)}
+          </dl>
+          <div data-in style="--i:4"><button class="btn white" type="button" data-enquire data-project={enquireAs} data-magnetic>Book a site visit</button></div>
+        </div>
+        <div class="ph-window">
+          <div class="ph-media">
+            <picture>
+              <source media={TALL} srcset={posterTall.src} width="1080" height="1920" />
+              <img src={posterWide.src} width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
+            </picture>
+            {p.film && <video data-film={p.film} muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Overview -->
+    <section class="po wrap">
+      <div class="po-lead">
+        <p class="label" data-fade><Bars />Overview</p>
+        <p class="statement po-statement" data-lightup set:html={p.statement} />
+        {p.offer && <p class="offer" data-fade><span>Offer</span>{p.offer} <small class="tc">T&amp;C apply</small></p>}
+        {d.trust && <p class="trust" data-fade>{d.trust}</p>}
+      </div>
+      <dl class="po-specs">
+        {p.specs.map(([k, v]) => <div data-fade><dt>{k}</dt><dd>{k === 'RERA' ? <a href="https://rera.telangana.gov.in/" target="_blank" rel="noopener">{v}</a> : v}</dd></div>)}
+      </dl>
+    </section>
+
+    <!-- Feature -->
+    <section class="pf on-dark">
+      <div class="pf-bg" data-speed="7"><Picture src={p.feature.main} fallbackFormat="jpg" formats={['avif', 'webp']} quality={86} widths={[1000, 1600, 2200, 2800]} sizes="100vw" alt={p.feature.alt[0]} loading="lazy" /></div>
+      <div class="pf-shade"></div>
+      <div class="pf-small" data-speed="22" style={p.feature.smallFit ? `aspect-ratio:${p.feature.small.width} / ${p.feature.small.height}` : undefined}><div data-unveil><div><Picture src={p.feature.small} fallbackFormat="jpg" formats={['avif', 'webp']} quality={86} widths={[500, 900, 1300]} sizes="(min-width: 900px) 24vw, 44vw" alt={p.feature.alt[1]} loading="lazy" /></div></div></div>
+      <div class="wrap pf-inner">
+        <div class="pf-card" data-fade>
+          <p class="label"><Bars />{p.feature.label}</p>
+          <h2 set:html={p.feature.title} />
+          <ul class="pf-highs">{p.feature.highs.map((h) => <li><strong>{h.big}</strong><span>{h.text}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery: one large picture at a time; next and back buttons, thumbnails, arrow keys and swipe -->
+    <section class="gl" data-gallery aria-roledescription="carousel" aria-label={`${p.name} gallery`}>
+      <div class="wrap">
+        <div class="gl-head">
+          <div>
+            <p class="label" data-fade><Bars />Gallery</p>
+            <h2 data-split>Take a <em>look around.</em></h2>
+          </div>
+          <p class="gl-count" data-fade aria-live="polite"><span data-gl-now>01</span> / {pad(d.gallery.length)}</p>
+        </div>
+        <div class="gl-stage" data-fade>
+          {d.gallery.map((g, i) => (
+            <figure class:list={['gl-slide', { 'is-active': i === 0 }]} aria-roledescription="slide" aria-label={`${i + 1} of ${d.gallery.length}: ${g.title}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <Picture src={g.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={86} widths={[800, 1300, 1900, 2600]} sizes="(min-width: 1400px) 1300px, 92vw" alt={`${p.name}: ${g.title}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            </figure>
+          ))}
+          <button class="gl-zone gl-zone-prev" type="button" data-gl-prev aria-label="Previous picture"></button>
+          <button class="gl-zone gl-zone-next" type="button" data-gl-next aria-label="Next picture"></button>
+        </div>
+        <div class="gl-bar">
+          <p class="gl-caption" data-gl-caption>{d.gallery[0].title}</p>
+          <div class="gl-progress" aria-hidden="true"><i data-gl-progress style={`--p:${1 / d.gallery.length}`}></i></div>
+          <div class="gl-nav">
+            <button class="gl-btn" type="button" data-gl-prev aria-label="Previous picture"><Fragment set:html={back} /></button>
+            <button class="gl-btn gl-btn-next" type="button" data-gl-next aria-label="Next picture">Next <Fragment set:html={arrow} /></button>
+          </div>
+        </div>
+        <div class="gl-thumbs" role="tablist" aria-label="Pictures">
+          {thumbs.map((t, i) => (
+            <button class:list={['gl-thumb', { 'is-active': i === 0 }]} type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={d.gallery[i].title} data-gl-go={i}>
+              <img src={t.src} width="120" height="80" alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Amenities -->
+    <section class="pa on-dark" data-tabs>
+      <div class="wrap pa-inner">
+        <div class="pa-side">
+          <p class="label" data-fade><Bars />Amenities</p>
+          <h2 data-split>Everything, <em>within the gates.</em></h2>
+          <div class="pa-tabs" role="tablist" aria-label="Amenity groups">
+            {d.amenities.map((g, i) => (
+              <button class="pa-tab" type="button" role="tab" id={`pa-tab-${i}`} aria-controls={`pa-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                <span class="pa-idx">{pad(i + 1)}</span>
+                <span class="pa-name">{g.group}</span>
+                <span class="pa-count">{g.items.length}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="pa-stage">
+          {d.amenities.map((g, i) => (
+            <div class:list={['pa-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`pa-panel-${i}`} aria-labelledby={`pa-tab-${i}`}>
+              <div class="pa-img"><Picture src={g.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={86} widths={[700, 1200, 1800, 2400]} sizes="(min-width: 1000px) 52vw, 100vw" alt={`${p.name}: ${g.group}`} loading="lazy" /></div>
+              <ul class="pa-items">{g.items.map((it, j) => <li style={`--i:${j}`}>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Master plan -->
+    <section class:list={['plan', { 'on-dark': p.plan.dark }]}>
+      <div class="wrap plan-inner">
+        <div class="plan-copy">
+          <p class="label" data-fade><Bars />Master plan</p>
+          <h2 data-split>The whole <em>picture.</em></h2>
+          <p class="plan-note" data-fade>{p.plan.note}</p>
+          <p data-fade><a class="link" href={p.plan.img.src} target="_blank" rel="noopener">Open full size <Fragment set:html={arrow} /></a></p>
+        </div>
+        <div class="plan-media"><div data-unveil><div><Picture src={p.plan.img} fallbackFormat="jpg" formats={['avif', 'webp']} quality={86} widths={[900, 1400, 2000, 2600]} sizes="(min-width: 900px) 50vw, 100vw" alt={`${p.name} master plan`} loading="lazy" /></div></div></div>
+      </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="sp wrap">
+      <div class="sp-head">
+        <p class="label" data-fade><Bars />Specifications</p>
+        <h2 data-split>Built to <em>last.</em></h2>
+        <p class="sp-note" data-fade>What goes into every home, as listed by Primark.</p>
+      </div>
+      <div class="sp-list">
+        {d.specs.map((s, i) => (
+          <details class="sp-item" open={i < 2} data-fade>
+            <summary><span class="sp-idx">{pad(i + 1)}</span>{s.group}<i aria-hidden="true"></i></summary>
+            <ul>{s.items.map((it) => <li>{it}</li>)}</ul>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="lc on-dark" data-tabs>
+      <div class="wrap">
+        <div class="lc-head">
+          <div>
+            <p class="label" data-fade><Bars />Location</p>
+            <h2 data-split>Close to <em>everything.</em></h2>
+          </div>
+          {d.address && <p class="lc-address" data-fade>{d.address}</p>}
+        </div>
+        <div class="lc-grid">
+          <div class="lc-map" data-fade>
+            <iframe src={mapSrc} title={`${p.name} on Google Maps`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="lc-open" href={mapLink} target="_blank" rel="noopener">Open in Google Maps <Fragment set:html={arrow} /></a>
+          </div>
+          <div class="lc-side">
+            <div class="lc-tabs" role="tablist" aria-label="Nearby">
+              {d.location.map((g, i) => (
+                <button class="lc-tab" type="button" role="tab" id={`lc-tab-${i}`} aria-controls={`lc-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.group}</button>
+              ))}
+            </div>
+            <div class="lc-panels">
+              {d.location.map((g, i) => (
+                <ul class:list={['lc-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`lc-panel-${i}`} aria-labelledby={`lc-tab-${i}`}>
+                  {g.items.map((it, j) => <li style={`--i:${j}`}><span>{it.place}</span>{it.time && <strong>{it.time}</strong>}</li>)}
+                </ul>
+              ))}
+            </div>
+            <p class="lc-src">{d.location.some((g) => g.items.some((it) => it.time)) ? 'Travel times and distances as published by Primark.' : 'Nearby places as listed by Primark.'}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {p.progress && (
+      <section class="progress">
+        <div class="wrap">
+          <div class="center section-head">
+            <p class="label" data-fade><Bars />Construction</p>
+            <h2 data-split>Watch it <em>rise.</em></h2>
+            {p.progressNote && <p class="section-note" data-fade>{p.progressNote}</p>}
+          </div>
+        </div>
+        <div class="progress-row">
+          {p.progress.map((g, i) => (
+            <figure class="prog" data-fade>
+              <Picture src={g.img} formats={['avif', 'webp']} quality={84} widths={[600, 1000, 1500]} sizes="(min-width: 900px) 30vw, 78vw" alt={`${p.name} construction: ${g.caption}`} loading="lazy" />
+              <figcaption><span>{pad(i + 1)}</span>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Floor plans, right before the enquiry -->
+    <section class="fp" data-tabs id="floor-plans">
+      <div class="wrap">
+        <div class="fp-head">
+          <div>
+            <p class="label" data-fade><Bars />Floor plans</p>
+            <h2 data-split>Choose your <em>home.</em></h2>
+            {p.price && <p class="price" data-fade>From <strong>{p.price}</strong></p>}
+          </div>
+          <div class="fp-types" data-fade>
+            {p.homes.map((h) => <div class="fp-type"><p>{h.type}</p><strong>{h.area}<small> sq ft</small></strong><span>{h.note}</span></div>)}
+          </div>
+        </div>
+
+        {d.plans.length > 1 && (
+          <div class="fp-tabs" role="tablist" aria-label="Floor plans">
+            {d.plans.map((pl, i) => <button class="fp-tab" type="button" role="tab" id={`fp-tab-${i}`} aria-controls={`fp-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{pl.title}</button>)}
+          </div>
+        )}
+        <div class="fp-stage">
+          {d.plans.map((pl, i) => (
+            <figure class:list={['fp-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`fp-panel-${i}`} aria-labelledby={d.plans.length > 1 ? `fp-tab-${i}` : undefined}>
+              <a class="fp-img" href={planFull[i].src} target="_blank" rel="noopener" aria-label={`Open ${pl.title} full size`}>
+                <Picture src={pl.img} formats={['webp']} fallbackFormat="jpg" quality={88} widths={[900, 1500, 2200, 2800]} sizes="(min-width: 1300px) 1240px, 94vw" alt={`${p.name} floor plan: ${pl.title}`} loading="lazy" />
+                <span class="fp-zoom">Open full size <Fragment set:html={arrow} /></span>
+              </a>
+              <figcaption><strong>{pl.title}</strong>{pl.note && <span>{pl.note}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {d.plansNote && <p class="fine fp-note">{d.plansNote}</p>}
+
+        {d.units && (
+          <div class="fp-units" data-fade>
+            {blocks.map((b) => (
+              <div class="fp-table">
+                {b && <p class="fp-table-title">Blocks {b}</p>}
+                <table>
+                  <thead><tr><th>Flat</th><th>Facing</th><th>Type</th><th>Carpet</th><th>Saleable</th></tr></thead>
+                  <tbody>{d.units!.filter((u) => (u.block ?? '') === b).map((u) => <tr><td>{u.flat}</td><td>{u.facing}</td><td>{u.type}</td><td>{u.carpet}</td><td><strong>{u.saleable}</strong></td></tr>)}</tbody>
+                </table>
+              </div>
+            ))}
+            <p class="fine">Areas in sq ft, from Primark’s published area statement.</p>
+          </div>
+        )}
+
+        <div class="fp-cta" data-fade>
+          <div>
+            <p class="fp-cta-title">Full plans, prices and specifications</p>
+            <p class="fp-cta-text">Leave your number and download the {p.name} brochure.</p>
+          </div>
+          <div class="fp-cta-actions">
+            {d.brochure
+              ? <button class="btn" type="button" data-enquire data-brochure={d.brochure} data-project={enquireAs} data-magnetic>Download the brochure</button>
+              : <button class="btn" type="button" data-enquire data-project={enquireAs} data-magnetic>Get the floor plan</button>}
+            <button class="btn line" type="button" data-enquire data-via="call" data-project={enquireAs}>Request a call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit: the project's own film -->
+    <section class="visit on-dark" id="visit">
+      <div class="visit-media" data-speed="8">
+        <img src={visitStill.src} width="1920" height="1080" alt="" loading="lazy" decoding="async" />
+        {p.visitFilm && <video data-film={p.visitFilm} muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>}
+      </div>
+      <div class="visit-shade"></div>
+      <div class="visit-copy wrap center">
+        <p class="label" data-fade><Bars />Visit {p.name}</p>
+        <h2 class="visit-title" data-split>Come and see <em>for yourself.</em></h2>
+        <div class="visit-actions" data-fade>
+          <button class="btn white" type="button" data-enquire data-project={enquireAs} data-magnetic>Book a site visit</button>
+          <a class="btn white line" href={`https://wa.me/917702237238?text=${encodeURIComponent(`Hi, I would like to know more about ${p.name}, ${p.place}.`)}`} target="_blank" rel="noopener" data-magnetic>WhatsApp us</a>
+        </div>
+        <p class="visit-more" data-fade>Also by Primark: {others.map((o) => <a href={`/projects/${o.slug}/`}>{o.name}</a>)}</p>
+        <p class="rera" data-fade>TS RERA {p.rera} · <a href="https://rera.telangana.gov.in/" target="_blank" rel="noopener">rera.telangana.gov.in</a></p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <Enquire />
+
+  <script>
+    import { initMotion } from '../../scripts/motion';
+    initMotion();
+  </script>
+</Base>
