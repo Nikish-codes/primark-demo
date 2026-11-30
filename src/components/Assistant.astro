@@ -1,0 +1,49 @@
+---
+/**
+ * Site assistant (demo). Answers from the site's own project data, guides buyers to a home,
+ * compares projects, estimates EMIs and books site visits. Runs entirely in the browser:
+ * nothing typed here is sent anywhere.
+ */
+import '../styles/assistant.css';
+const bars = [0.55, 0.8, 1, 0.7];
+---
+<div class="as" data-as data-src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assistant.json`} data-base={import.meta.env.BASE_URL}>
+  <p class="as-nudge" hidden><button type="button" class="as-nudge-x" aria-label="Dismiss">×</button><span></span></p>
+  <button class="as-launch" type="button" aria-expanded="false" aria-controls="as-panel">
+    <span class="as-mark" aria-hidden="true">{bars.map((h, i) => <i style={`--h:${h};--i:${i}`}></i>)}</span>
+    <span class="as-launch-text">Ask Primark</span>
+  </button>
+
+  <section class="as-panel" id="as-panel" role="dialog" aria-modal="false" aria-labelledby="as-title" hidden>
+    <header class="as-head">
+      <span class="as-mark as-mark-lg" aria-hidden="true">{bars.map((h, i) => <i style={`--h:${h};--i:${i}`}></i>)}</span>
+      <div class="as-who">
+        <h2 id="as-title">Primark Assistant</h2>
+        <p><i class="as-dot"></i>Replies instantly · Demo</p>
+      </div>
+      <button class="as-icon" type="button" data-as-reset aria-label="Start over" title="Start over">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" /></svg>
+      </button>
+      <button class="as-icon" type="button" data-as-close aria-label="Close assistant" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </header>
+
+    <div class="as-log" role="log" aria-live="polite" data-lenis-prevent></div>
+
+    <div class="as-chips" data-lenis-prevent></div>
+
+    <form class="as-form" autocomplete="off">
+      <label class="sr-only" for="as-input">Message</label>
+      <input id="as-input" class="as-input" type="text" placeholder="Ask about homes, prices, visits…" maxlength="300" enterkeyhint="send" />
+      <button class="as-send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </button>
+    </form>
+    <p class="as-foot">Demo assistant · answers come from this site · nothing you type leaves your browser</p>
+  </section>
+</div>
+<script>
+  import { initAssistant } from '../scripts/assistant';
+  initAssistant();
+</script>

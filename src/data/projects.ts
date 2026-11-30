@@ -91,10 +91,9 @@ export const projects: Project[] = [
     feature: {
       label: 'The clubhouse',
       title: 'Nine floors, <em>one address.</em>',
-      main: inCentral,
-      small: inClub,
-      smallFit: true,
-      alt: ['Inspira Central, the courtyard between the towers', 'The nine-storey clubhouse at Inspira'],
+      main: inClub,
+      small: inCentral,
+      alt: ['The nine-storey clubhouse at Inspira', 'Inspira Central, the courtyard between the towers'],
       highs: [{ big: '9 storeys', text: 'A clubhouse that rises nine floors' }, { big: 'Rooftop', text: 'Infinity pool above Miyapur' }, { big: 'Lawn', text: 'Its own clubhouse lawn for gatherings' }],
     },
     homes: [

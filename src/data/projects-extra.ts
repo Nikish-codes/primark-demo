@@ -70,9 +70,9 @@ export const extraProjects: Project[] = [
     feature: {
       label: 'The clubhouse',
       title: 'Twenty thousand sq ft, <em>for everyday life.</em>',
-      main: ecGarden,
-      small: ecClub,
-      alt: ['The garden at Econest in the evening', 'The Econest clubhouse'],
+      main: ecClub,
+      small: ecGarden,
+      alt: ['The Econest clubhouse', 'The garden at Econest in the evening'],
       highs: [{ big: '20,000 sq ft', text: 'Clubhouse' }, { big: 'Spa & salon', text: 'Inside, with a restaurant and a supermarket' }, { big: '60%', text: 'Of the land left open' }],
     },
     homes: [

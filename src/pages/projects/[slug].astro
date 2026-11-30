@@ -7,6 +7,8 @@ import Footer from '../../components/Footer.astro';
 import Enquire from '../../components/Enquire.astro';
 import { allProjects as projects, type Project } from '../../data/all';
 import { details } from '../../data/details';
+import { overview } from '../../data/overview';
+import OvIcon from '../../components/OvIcon.astro';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -26,6 +28,11 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 const pad = (n: number) => String(n).padStart(2, '0');
 const thumbs = await Promise.all(d.gallery.map((g) => getImage({ src: g.img, width: 240, height: 160, fit: 'cover', format: 'webp', quality: 70 })));
 const planFull = await Promise.all(d.plans.map((pl) => getImage({ src: pl.img, format: 'jpg', quality: 90 })));
+const ov = overview[p.slug];
+const spec = (k: string) => p.specs.find(([key]) => key === k)?.[1];
+// The clubhouse amenities, shown beside the feature picture so the section says what is inside.
+const inside = (d.amenities.find((g) => /club/i.test(g.group))?.items ?? []).slice(0, 8);
+const clubCount = d.amenities.find((g) => /club/i.test(g.group))?.items.length ?? 0;
 const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
 ---
 <Base title={`${p.name}, ${p.place} | Primark Projects`} description={`${p.name} by Primark Projects, ${p.place}, Hyderabad. ${p.status}.`}>
@@ -66,28 +73,49 @@ const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
     </div>
 
     <!-- Overview -->
-    <section class="po wrap">
-      <div class="po-lead">
+    <section class="ov" aria-labelledby="ov-title">
+      <div class="wrap ov-inner">
         <p class="label" data-fade><Bars />Overview</p>
-        <p class="statement po-statement" data-lightup set:html={p.statement} />
+        <h2 id="ov-title" class="ov-text" data-fade set:html={ov.text} />
+        <ul class="ov-cards" data-ov>
+          {ov.cards.map((c, i) => (
+            <li class="ov-card" style={`--i:${i}`}>
+              <OvIcon name={c.icon} />
+              <p class="ov-num"><span data-count={c.n}>{Number(c.n).toLocaleString('en-IN')}</span>{c.suffix && <span class="ov-suf">{c.suffix}</span>}</p>
+              <p class="ov-label">{c.label}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="ov-meta" data-fade>
+          <span class="ov-chip is-status"><i></i>{p.status}</span>
+          {spec('Layouts') && <span class="ov-chip">{spec('Layouts')}</span>}
+          {spec('Sizes') && <span class="ov-chip">{spec('Sizes')}</span>}
+          {(spec('Price') || spec('Budget')) && <span class="ov-chip">{spec('Price') || spec('Budget')}</span>}
+          <a class="ov-chip" href="https://rera.telangana.gov.in/" target="_blank" rel="noopener">RERA {p.rera}</a>
+        </div>
         {p.offer && <p class="offer" data-fade><span>Offer</span>{p.offer} <small class="tc">T&amp;C apply</small></p>}
         {d.trust && <p class="trust" data-fade>{d.trust}</p>}
       </div>
-      <dl class="po-specs">
-        {p.specs.map(([k, v]) => <div data-fade><dt>{k}</dt><dd>{k === 'RERA' ? <a href="https://rera.telangana.gov.in/" target="_blank" rel="noopener">{v}</a> : v}</dd></div>)}
-      </dl>
     </section>
 
     <!-- Feature -->
     <section class="pf on-dark">
-      <div class="pf-bg" data-speed="7"><Picture src={p.feature.main} fallbackFormat="jpg" formats={['avif', 'webp']} quality={86} widths={[1000, 1600, 2200, 2800]} sizes="100vw" alt={p.feature.alt[0]} loading="lazy" /></div>
-      <div class="pf-shade"></div>
-      <div class="pf-small" data-speed="22" style={p.feature.smallFit ? `aspect-ratio:${p.feature.small.width} / ${p.feature.small.height}` : undefined}><div data-unveil><div><Picture src={p.feature.small} fallbackFormat="jpg" formats={['avif', 'webp']} quality={86} widths={[500, 900, 1300]} sizes="(min-width: 900px) 24vw, 44vw" alt={p.feature.alt[1]} loading="lazy" /></div></div></div>
-      <div class="wrap pf-inner">
-        <div class="pf-card" data-fade>
-          <p class="label"><Bars />{p.feature.label}</p>
-          <h2 set:html={p.feature.title} />
-          <ul class="pf-highs">{p.feature.highs.map((h) => <li><strong>{h.big}</strong><span>{h.text}</span></li>)}</ul>
+      <div class="wrap pf-grid">
+        <div class="pf-media">
+          <div class="pf-main" style={`aspect-ratio:${p.feature.main.width} / ${p.feature.main.height}`} data-unveil><div><Picture src={p.feature.main} fallbackFormat="jpg" formats={['avif', 'webp']} quality={88} widths={[600, 900, 1300, 1800]} sizes="(min-width: 1000px) 50vw, 100vw" alt={p.feature.alt[0]} loading="lazy" /></div></div>
+          <div class="pf-small" data-speed="12"><Picture src={p.feature.small} fallbackFormat="jpg" formats={['avif', 'webp']} quality={84} widths={[400, 700]} sizes="(min-width: 1000px) 18vw, 36vw" alt={p.feature.alt[1]} loading="lazy" /></div>
+        </div>
+        <div class="pf-copy">
+          <p class="label" data-fade><Bars />{p.feature.label}</p>
+          <h2 data-fade set:html={p.feature.title} />
+          <ul class="pf-highs" data-fade>{p.feature.highs.map((h) => <li><strong>{h.big}</strong><span>{h.text}</span></li>)}</ul>
+          {inside.length > 0 && (
+            <div class="pf-inside" data-fade>
+              <p class="pf-inside-title">Inside the clubhouse</p>
+              <ul>{inside.map((it) => <li>{it}</li>)}</ul>
+              {clubCount > inside.length && <a class="link" href="#amenities">All {clubCount} clubhouse amenities <Fragment set:html={arrow} /></a>}
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -130,7 +158,7 @@ const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
     </section>
 
     <!-- Amenities -->
-    <section class="pa on-dark" data-tabs>
+    <section class="pa on-dark" id="amenities" data-tabs>
       <div class="wrap pa-inner">
         <div class="pa-side">
           <p class="label" data-fade><Bars />Amenities</p>
@@ -148,8 +176,15 @@ const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
         <div class="pa-stage">
           {d.amenities.map((g, i) => (
             <div class:list={['pa-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`pa-panel-${i}`} aria-labelledby={`pa-tab-${i}`}>
-              <div class="pa-img"><Picture src={g.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={86} widths={[700, 1200, 1800, 2400]} sizes="(min-width: 1000px) 52vw, 100vw" alt={`${p.name}: ${g.group}`} loading="lazy" /></div>
-              <ul class="pa-items">{g.items.map((it, j) => <li style={`--i:${j}`}>{it}</li>)}</ul>
+              <div class="pa-top">
+                <div class="pa-heading">
+                  <p class="pa-kicker">{pad(i + 1)} / {pad(d.amenities.length)}</p>
+                  <h3>{g.group}</h3>
+                  <p class="pa-total"><strong>{g.items.length}</strong> amenities</p>
+                </div>
+                <div class="pa-img"><Picture src={g.img} formats={['avif', 'webp']} fallbackFormat="jpg" quality={84} widths={[400, 700, 1000]} sizes="(min-width: 1000px) 22vw, 100vw" alt={`${p.name}: ${g.group}`} loading="lazy" /></div>
+              </div>
+              <ol class="pa-items">{g.items.map((it, j) => <li style={`--i:${j}`}><span class="pa-no">{pad(j + 1)}</span><span class="pa-it">{it}</span></li>)}</ol>
             </div>
           ))}
         </div>
@@ -170,7 +205,7 @@ const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
     </section>
 
     <!-- Specifications -->
-    <section class="sp wrap">
+    <section class="sp wrap" id="specs">
       <div class="sp-head">
         <p class="label" data-fade><Bars />Specifications</p>
         <h2 data-split>Built to <em>last.</em></h2>
@@ -187,7 +222,7 @@ const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
     </section>
 
     <!-- Location -->
-    <section class="lc on-dark" data-tabs>
+    <section class="lc on-dark" id="location" data-tabs>
       <div class="wrap">
         <div class="lc-head">
           <div>
@@ -221,7 +256,7 @@ const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
     </section>
 
     {p.progress && (
-      <section class="progress">
+      <section class="progress" id="progress">
         <div class="wrap">
           <div class="center section-head">
             <p class="label" data-fade><Bars />Construction</p>
@@ -328,5 +363,8 @@ const blocks = d.units ? [...new Set(d.units.map((u) => u.block ?? ''))] : [];
   <script>
     import { initMotion } from '../../scripts/motion';
     initMotion();
+    // Overview cards rise and their icons draw themselves once the row is on screen.
+    const row = document.querySelector('[data-ov]');
+    if (row) new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } }), { threshold: 0.25 }).observe(row);
   </script>
 </Base>

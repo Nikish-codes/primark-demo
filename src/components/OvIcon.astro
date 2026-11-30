@@ -1,0 +1,17 @@
+---
+/** Line icons for the overview cards, drawn on a 48-unit grid to match the site's thin strokes. */
+import type { OvIconName } from '../data/overview';
+const { name } = Astro.props as { name: OvIconName };
+const paths: Record<OvIconName, string> = {
+  land: 'M24 6a8 8 0 0 1 8 8c0 6-8 14-8 14s-8-8-8-14a8 8 0 0 1 8-8Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM14 24l-8 4-2 14h40l-2-14-8-4M5 34h38M17 28l-3 14M31 28l3 14M24 30v12',
+  towers: 'M6 42V8h14v34M20 42V18h12v24M32 42V14h10v28M4 42h40M10 13h2M14 13h2M10 18h2M14 18h2M10 23h2M14 23h2M10 28h2M14 28h2M10 33h2M14 33h2M24 23h4M24 28h4M24 33h4M36 19h2M36 24h2M36 29h2M36 34h2M24 38h4v4h-4z',
+  floors: 'M10 12h28l4 5H6l4-5ZM10 21h28l4 5H6l4-5ZM10 30h28l4 5H6l4-5ZM6 17v4M42 17v4M6 26v4M42 26v4M6 35v4h36v-4',
+  homes: 'M14 42V10h20v32M8 42h32M20 4v6M28 4v6M18 15h4M26 15h4M18 21h4M26 21h4M18 27h4M26 27h4M18 33h4M26 33h4M10 18h4v6h-4M34 18h4v6h-4M10 30h4v6h-4M34 30h4v6h-4M22 42v-5h4v5',
+  club: 'M24 4v6M24 4h6l-2 2 2 2h-6M10 20 24 10l14 10M8 42V20h32v22M4 42h40M14 27h5v9h-5zM29 27h5v9h-5zM21 42V30h6v12M18 22h12',
+  open: 'M24 6c6 0 10 5 10 11 0 5-4 9-10 9s-10-4-10-9c0-6 4-11 10-11ZM24 26v16M18 32l6 4 6-4M8 42h32M6 30c2-3 6-4 8-2M42 30c-2-3-6-4-8-2',
+  stars: 'M24 6l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10ZM38 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5ZM10 32l1.5 3.5L15 37l-3.5 1.5L10 42l-1.5-3.5L5 37l3.5-1.5L10 32Z',
+  bed: 'M6 36V12M6 30h36v6M42 30v-6a5 5 0 0 0-5-5H22v11M10 24a4 4 0 1 0 8 0 4 4 0 0 0-8 0M4 36h4M40 36h4',
+  area: 'M8 8h32v32H8zM8 16h4M8 24h6M8 32h4M16 8v4M24 8v6M32 8v4M20 20l8 8M20 20h6M20 20v6M28 28h-6M28 28v-6',
+};
+---
+<svg class="ov-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} pathLength="1" /></svg>

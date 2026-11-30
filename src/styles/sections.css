@@ -247,10 +247,6 @@ html:has(.nav.is-solid:not(.is-hidden)) .px-bar, html.pm-open .px-bar { top: var
 /* Project hero: the picture always keeps real room under the name */
 .ph-frame { min-height: 26svh; }
 /* Clubhouse highlights */
-.pf-highs { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-.pf-highs li { display: grid; gap: 0.35rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-.pf-highs strong { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem); font-weight: 400; line-height: 1; letter-spacing: -0.04em; color: var(--accent, var(--ink)); }
-.pf-highs span { color: var(--slate); font-size: 0.98rem; }
 /* Gallery: a calmer size */
 .gl > .wrap { max-width: 1120px; }
 .gl-stage { aspect-ratio: 16 / 9; max-height: 64vh; width: 100%; }
@@ -329,7 +325,6 @@ html:has(.nav.is-solid:not(.is-hidden)) .px-bar, html.pm-open .px-bar { top: var
 .ab-lead.no-photo .ab-people li { justify-items: center; text-align: center; padding: 2rem 1.5rem; }
 .ab-lead.no-photo .ab-lead-copy { justify-items: center; text-align: center; }
 .fp-zoom { right: calc(clamp(0.75rem, 2vw, 1.5rem) + 0.75rem); bottom: calc(clamp(0.75rem, 2vw, 1.5rem) + 0.75rem); }
-.pf-small picture, .pf-small img { height: 100%; }
 .pm-soon { display: grid; gap: 0.25rem; padding: 0.9rem 1rem; border-radius: 12px; background: var(--paper); text-decoration: none; transition: background-color 0.35s ease; }
 .pm-soon:hover { background: #e7eaee; }
 .pm-soon em { font-style: normal; font-size: 0.85rem; color: var(--slate); }
