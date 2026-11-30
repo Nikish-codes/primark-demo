@@ -73,7 +73,7 @@ a.ov-chip:hover { border-color: var(--ink); }
 .pa-heading h3 { margin: 0; font: 400 clamp(2.6rem, 1.6rem + 3.6vw, 5rem)/0.95 var(--font-serif); letter-spacing: -0.02em; }
 .pa-total { margin: 0; color: var(--fog); font-size: 0.95rem; }
 .pa-total strong { color: var(--accent); font-weight: 600; }
-.pa-img { width: clamp(150px, 19vw, 280px); aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--coal); }
+.pa-img { width: clamp(220px, 30vw, 440px); aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--coal); }
 .pa-img picture { display: contents; }
 .pa-img img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.1); transition: transform 1.4s var(--ease-out); }
 .pa-panel.is-active .pa-img img { transform: none; }
@@ -100,3 +100,19 @@ a.ov-chip:hover { border-color: var(--ink); }
   .pa-count { letter-spacing: 0; }
 }
 .nw { white-space: nowrap; }
+
+/* ---------- Projects page: communities as a bento grid (lead + side, then three across) ---------- */
+@media (min-width: 600px) {
+  .px-grid.is-bento { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
+  .px-grid.is-bento .px-card { aspect-ratio: 4 / 5; margin-top: 0; }
+  .px-grid.is-bento .px-card.is-lead { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1000px) {
+  .px-grid.is-bento { grid-template-columns: repeat(12, 1fr); }
+  .px-grid.is-bento .px-card.is-lead { grid-column: span 7; aspect-ratio: auto; height: clamp(440px, 40vw, 660px); }
+  .px-grid.is-bento .px-card.is-side { grid-column: span 5; aspect-ratio: auto; height: clamp(440px, 40vw, 660px); }
+  .px-grid.is-bento .px-card.is-third { grid-column: span 4; aspect-ratio: 4 / 4.6; }
+  .px-grid.is-bento .px-card.is-third h3, .px-grid.is-bento .px-card.is-side h3 { font-size: clamp(2.3rem, 1.4rem + 2.4vw, 3.8rem); }
+  /* when a filter leaves a single card in a row, let it take the full width */
+  .px-grid.is-bento .px-card.is-lead:has(+ .px-card[hidden]) { grid-column: 1 / -1; }
+}

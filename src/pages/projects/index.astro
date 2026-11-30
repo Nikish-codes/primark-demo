@@ -51,13 +51,13 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
         <p class="label" data-fade><Bars />Communities</p>
         <h2 data-split>Homes you can <em>visit today.</em></h2>
       </div>
-      <div class="px-grid is-staggered" id="ready">
+      <div class="px-grid is-bento" id="ready">
         {current.map((p, i) => {
           const g = groupOf(p);
           return (
-            <a class:list={["px-card", { "is-right": i % 2 === 1 }]} href={`/projects/${p.slug}/`} data-group={g} style={`--accent:${p.accent}`} data-fade>
+            <a class:list={["px-card", i === 0 ? "is-lead" : i === 1 ? "is-side" : "is-third"]} href={`/projects/${p.slug}/`} data-group={g} style={`--accent:${p.accent}`} data-fade>
               <div class="px-media">
-                <Picture src={p.posterWide} formats={['avif', 'webp']} fallbackFormat="jpg" quality={84} widths={[700, 1100, 1600, 2200]} sizes="(min-width: 900px) 50vw, 100vw" alt={`${p.name}, ${p.place}`} loading={i < 2 ? 'eager' : 'lazy'} />
+                <Picture src={p.posterWide} formats={['avif', 'webp']} fallbackFormat="jpg" quality={84} widths={[700, 1100, 1600, 2200]} sizes={i === 0 ? "(min-width: 1000px) 58vw, 100vw" : i === 1 ? "(min-width: 1000px) 42vw, (min-width: 600px) 50vw, 100vw" : "(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw"} alt={`${p.name}, ${p.place}`} loading={i < 2 ? 'eager' : 'lazy'} />
               </div>
               <div class="px-shade"></div>
               <span class="px-status"><i></i>{p.status}</span>
