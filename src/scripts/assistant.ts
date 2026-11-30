@@ -56,8 +56,16 @@ const proj = (slug?: string) => kb.projects.find((p) => p.slug === slug);
 const nameOf = (slug?: string) => (slug === kb.upcoming.slug ? kb.upcoming.name : proj(slug)?.name ?? '');
 
 // ---------------------------------------------------------------- persistence
-const save = () => { try { sessionStorage.setItem('pk-as', JSON.stringify({ msgs: state.msgs.slice(-60), last: state.last, greeted: state.greeted })); } catch {} };
-const restore = () => { try { const s = JSON.parse(sessionStorage.getItem('pk-as') || 'null'); if (s) state = { ...s, flow: undefined }; } catch {} };
+/**
+ * Concept-preview switch. While true, the assistant only says that answers are not connected yet;
+ * set it to false to turn on the full answering, comparison, EMI and booking flows below.
+ */
+const PREVIEW = true;
+const PREVIEW_REPLY = '<p>This is a concept preview. Answers aren’t connected yet.</p><p><small>On the live site, I’ll answer questions about prices, floor plans, amenities and site visits.</small></p>';
+const KEY = PREVIEW ? 'pk-as-preview' : 'pk-as';
+
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ msgs: state.msgs.slice(-60), last: state.last, greeted: state.greeted })); } catch {} };
+const restore = () => { try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (s) state = { ...s, flow: undefined }; } catch {} };
 
 // ---------------------------------------------------------------- rendering
 function append(m: Msg, animate = true) {
@@ -203,6 +211,7 @@ function fromPrice(x: Proj) {
 
 // ---------------------------------------------------------------- default chips
 function defaultChips(): Chip[] {
+  if (PREVIEW) return [];
   const s = state.last;
   if (s && s !== kb.upcoming.slug && proj(s)) {
     const n = proj(s)!.name;
@@ -215,6 +224,7 @@ const projectChips = (prefix: string, opts: { upcoming?: boolean; except?: strin
 
 // ---------------------------------------------------------------- answers
 function greet() {
+  if (PREVIEW) return bot([p('Hi! I’m Primark’s assistant.'), PREVIEW_REPLY + '<p><small>Type a question to see how it will look.</small></p>'], []);
   const here = pageSlug && (proj(pageSlug) || pageSlug === kb.upcoming.slug) ? pageSlug : undefined;
   if (here) {
     state.last = here;
@@ -710,6 +720,7 @@ function answer(raw: string) {
 
 function send(text: string, label?: string) {
   if (!kb) return;
+  if (PREVIEW) { me(label ?? text); bot(PREVIEW_REPLY, []); return; }
   if (!text.startsWith('#')) me(label ?? text); else if (label) me(label);
   answer(text);
 }
@@ -766,7 +777,8 @@ function hideNudge(forever = false) {
   if (forever) try { sessionStorage.setItem('pk-as-nudge', '1'); } catch {}
 }
 function scheduleNudge() {
-  try { if (sessionStorage.getItem('pk-as-nudge') || sessionStorage.getItem('pk-as')) return; } catch {}
+  if (PREVIEW) return; // the hint promises answers, so it waits for the live version
+  try { if (sessionStorage.getItem('pk-as-nudge') || sessionStorage.getItem(KEY)) return; } catch {}
   const n = $('.as-nudge', root)!;
   const slugName = pageSlug ? (pageSlug === 'marvel-of-miyapur-3' ? 'Marvel of Miyapur 3.0' : $('.ph-name .sr-only')?.textContent) : '';
   $('span', n)!.textContent = slugName ? `Questions about ${slugName}? Prices, plans, visits: just ask.` : 'Looking for a home? I can help you choose in three questions.';
